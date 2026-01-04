@@ -1,0 +1,135 @@
+.list {
+   flex-shrink: 0;
+   width: $list-width;
+   // max-height: $list-max-height;
+   background-color: $color-list-bg;
+   border-radius: $border-radius-lg;
+   @include flex-column;
+   @include card-shadow;
+   position: relative;
+
+   @include mobile {
+      width: 280px;
+      max-height: calc(100vh - 140px);
+   }
+
+   &--dragging {
+      opacity: 0.5;
+      transform: rotate(3deg);
+      @include card-shadow-drag;
+   }
+
+   &--over {
+      background-color: darken($color-list-bg, 5%);
+   }
+
+   &__header {
+      @include flex-between;
+      padding: $spacing-sm $spacing-sm $spacing-sm $spacing-md;
+      gap: $spacing-sm;
+   }
+
+   &__title {
+      flex: 1;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      padding: $spacing-xs 0;
+      @include text-truncate;
+   }
+
+   &__title-input {
+      @include input-base;
+      flex: 1;
+      font-weight: $font-weight-semibold;
+      padding: $spacing-xs $spacing-sm;
+   }
+
+   &__delete-btn {
+      @include button-ghost;
+      padding: $spacing-xs;
+      border-radius: $border-radius-sm;
+      color: $color-text-secondary;
+      font-size: $font-size-md;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+         color: $color-danger;
+         background-color: rgba($color-danger, 0.1);
+      }
+   }
+
+   &__cards {
+      @include flex-column;
+      gap: $spacing-sm;
+      padding: 0 $spacing-sm;
+      flex: 1;
+      min-height: 20px;
+      @include custom-scrollbar;
+   }
+
+   &__footer {
+      padding: $spacing-sm;
+   }
+}
+
+.add-list {
+   flex-shrink: 0;
+   width: $list-width;
+
+   @include mobile {
+      width: 280px;
+   }
+
+   &__button {
+      @include button-base;
+      width: 100%;
+      justify-content: flex-start;
+      background-color: rgba(255, 255, 255, 0.24);
+      color: $color-text-light;
+      padding: $spacing-md;
+      border-radius: $border-radius-lg;
+      font-weight: $font-weight-medium;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      &:hover {
+         background-color: rgba(255, 255, 255, 0.32);
+      }
+   }
+
+   &__form {
+      background-color: $color-list-bg;
+      border-radius: $border-radius-lg;
+      padding: $spacing-sm;
+   }
+
+   &__input {
+      @include input-base;
+      margin-bottom: $spacing-sm;
+   }
+
+   &__actions {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+   }
+
+   &__submit {
+      @include button-primary;
+   }
+
+   &__cancel {
+      @include button-ghost;
+      padding: $spacing-sm;
+      font-size: $font-size-lg;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+   }
+}

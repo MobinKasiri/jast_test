@@ -1,0 +1,203 @@
+.card {
+   position: relative;
+   background-color: $color-card-bg;
+   border-radius: $border-radius-md;
+   padding: $spacing-sm $spacing-md;
+   cursor: pointer;
+   min-height: $card-min-height;
+   @include card-shadow;
+   @include smooth-transition(background-color);
+
+   &:hover {
+      @include card-shadow-hover;
+      background-color: #f4f5f7;
+
+      .card__actions-btn {
+         opacity: 1;
+      }
+   }
+
+   &--dragging {
+      opacity: 0.5;
+      transform: rotate(3deg);
+      @include card-shadow-drag;
+   }
+
+   &--over {
+      border: 2px dashed $color-primary;
+   }
+
+   &__content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: $spacing-sm;
+   }
+
+   &__title {
+      flex: 1;
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+      word-break: break-word;
+      line-height: 1.4;
+   }
+
+   &__title-input {
+      @include input-base;
+      padding: $spacing-xs $spacing-sm;
+      font-size: $font-size-sm;
+      resize: none;
+      min-height: 32px;
+   }
+
+   &__actions-btn {
+      flex-shrink: 0;
+      padding: $spacing-xs;
+      border-radius: $border-radius-sm;
+      color: $color-text-secondary;
+      opacity: 0;
+      transition: opacity $transition-fast, background-color $transition-fast;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: $icon-size;
+      height: $icon-size;
+
+      &:hover {
+         background-color: rgba(9, 30, 66, 0.13);
+         color: $color-text-primary;
+      }
+
+      @include mobile {
+         opacity: 1;
+      }
+   }
+
+   &__meta {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      margin-top: $spacing-sm;
+      color: $color-text-secondary;
+      font-size: $font-size-xs;
+   }
+
+   &__comment-count {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+   }
+}
+
+// Card Actions Dropdown
+.card-dropdown {
+   position: absolute;
+   top: calc($spacing-md + $icon-size);
+   right: 0;
+   min-width: 200px;
+   margin-top: $spacing-xs;
+   background-color: $color-card-bg;
+   border-radius: $border-radius-md;
+   box-shadow: 0 8px 16px -4px $color-shadow, 0 0 0 1px $color-shadow-light;
+   overflow: hidden;
+   animation: dropdownFadeIn 0.15s ease-out;
+   z-index: $z-index-dropdown;
+
+   @keyframes dropdownFadeIn {
+      from {
+         opacity: 0;
+         transform: translateY(-8px);
+      }
+      to {
+         opacity: 1;
+         transform: translateY(0);
+      }
+   }
+
+   &__item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      width: 100%;
+      padding: $spacing-sm $spacing-md;
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+      text-align: left;
+      transition: background-color $transition-fast;
+
+      &:hover {
+         background-color: rgba(9, 30, 66, 0.04);
+      }
+
+      &--danger {
+         color: $color-danger;
+
+         &:hover {
+            background-color: rgba($color-danger, 0.08);
+         }
+      }
+   }
+
+   &__icon {
+      font-size: $font-size-md;
+      flex-shrink: 0;
+   }
+
+   &__divider {
+      height: 1px;
+      background-color: $color-border;
+      margin: $spacing-xs 0;
+   }
+}
+
+.add-card {
+   &__button {
+      @include button-ghost;
+      width: 100%;
+      justify-content: flex-start;
+      padding: $spacing-sm;
+      color: $color-text-secondary;
+      border-radius: $border-radius-md;
+      font-weight: $font-weight-normal;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      &:hover {
+         background-color: rgba(9, 30, 66, 0.08);
+         color: $color-text-primary;
+      }
+   }
+
+   &__form {
+      @include flex-column;
+      gap: $spacing-sm;
+   }
+
+   &__textarea {
+      @include input-base;
+      resize: none;
+      min-height: 54px;
+      line-height: 1.4;
+   }
+
+   &__actions {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+   }
+
+   &__submit {
+      @include button-primary;
+   }
+
+   &__cancel {
+      @include button-ghost;
+      padding: $spacing-sm;
+      font-size: $font-size-lg;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+   }
+}

@@ -1,0 +1,175 @@
+// Flexbox
+@mixin flex-center {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+@mixin flex-between {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+}
+
+@mixin flex-column {
+   display: flex;
+   flex-direction: column;
+}
+
+// Button styles
+@mixin button-base {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: $spacing-sm;
+   padding: $spacing-sm $spacing-md;
+   border-radius: $border-radius-sm;
+   font-weight: $font-weight-medium;
+   transition: background-color $transition-fast, color $transition-fast;
+   cursor: pointer;
+}
+
+@mixin button-primary {
+   @include button-base;
+   background-color: $color-primary;
+   color: $color-text-light;
+
+   &:hover {
+      background-color: $color-primary-hover;
+   }
+
+   &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+   }
+}
+
+@mixin button-secondary {
+   @include button-base;
+   background-color: $color-secondary;
+   color: $color-text-light;
+
+   &:hover {
+      background-color: $color-secondary-hover;
+   }
+}
+
+@mixin button-danger {
+   @include button-base;
+   background-color: $color-danger;
+   color: $color-text-light;
+
+   &:hover {
+      background-color: $color-danger-hover;
+   }
+}
+
+@mixin button-ghost {
+   @include button-base;
+   background-color: transparent;
+   color: $color-text-secondary;
+
+   &:hover {
+      background-color: $color-shadow-light;
+      color: $color-text-primary;
+   }
+}
+
+// Input styles
+@mixin input-base {
+   width: 100%;
+   padding: $spacing-sm $spacing-md;
+   border: 2px solid transparent;
+   border-radius: $border-radius-sm;
+   background-color: $color-card-bg;
+   font-size: $font-size-sm;
+   transition: border-color $transition-fast, box-shadow $transition-fast;
+
+   &:focus {
+      border-color: $color-border-focus;
+      box-shadow: 0 0 0 1px $color-border-focus;
+   }
+}
+
+// Card styles
+@mixin card-shadow {
+   box-shadow: 0 1px 0 $color-shadow-light;
+}
+
+@mixin card-shadow-hover {
+   box-shadow: 0 2px 4px $color-shadow-light;
+}
+
+@mixin card-shadow-drag {
+   box-shadow: 0 8px 16px $color-shadow;
+}
+
+// Scrollbar
+@mixin custom-scrollbar {
+   &::-webkit-scrollbar {
+      width: 8px;
+   }
+
+   &::-webkit-scrollbar-track {
+      background: transparent;
+   }
+
+   &::-webkit-scrollbar-thumb {
+      background-color: rgba($color-text-secondary, 0.4);
+      border-radius: 4px;
+
+      &:hover {
+         background-color: rgba($color-text-secondary, 0.6);
+      }
+   }
+}
+
+// Truncate text
+@mixin text-truncate {
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+// Media queries
+@mixin mobile {
+   @media (max-width: 576px) {
+      @content;
+   }
+}
+
+@mixin tablet {
+   @media (max-width: 768px) {
+      @content;
+   }
+}
+
+@mixin desktop {
+   @media (min-width: 769px) {
+      @content;
+   }
+}
+
+@mixin large-desktop {
+   @media (min-width: 1200px) {
+      @content;
+   }
+}
+
+// Transitions
+@mixin smooth-transition($properties: all) {
+   transition: $properties $transition-normal;
+}
+
+// Visually hidden (for accessibility)
+@mixin visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   padding: 0;
+   margin: -1px;
+   overflow: hidden;
+   clip: rect(0, 0, 0, 0);
+   white-space: nowrap;
+   border: 0;
+}

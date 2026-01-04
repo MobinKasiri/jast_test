@@ -1,0 +1,73 @@
+// Colors
+$color-primary: #0079bf;
+$color-primary-hover: #026aa7;
+$color-primary-dark: #055a8c;
+$color-secondary: #5aac44;
+$color-secondary-hover: #519839;
+
+$color-danger: #eb5a46;
+$color-danger-hover: #cf513d;
+
+$color-background: #0079bf;
+$color-board-bg: #0079bf;
+$color-list-bg: #ebecf0;
+$color-card-bg: #ffffff;
+$color-modal-overlay: rgba(0, 0, 0, 0.64);
+
+$color-text-primary: #172b4d;
+$color-text-secondary: #5e6c84;
+$color-text-light: #ffffff;
+$color-text-placeholder: #a5adba;
+
+$color-border: #dfe1e6;
+$color-border-focus: #0079bf;
+
+$color-shadow: rgba(9, 30, 66, 0.25);
+$color-shadow-light: rgba(9, 30, 66, 0.08);
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-xxl: 32px;
+
+// Border Radius
+$border-radius-sm: 3px;
+$border-radius-md: 6px;
+$border-radius-lg: 8px;
+$border-radius-xl: 12px;
+
+// Font
+$font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Fira Sans",
+   "Droid Sans", "Helvetica Neue", sans-serif;
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Transitions
+$transition-fast: 0.15s ease;
+$transition-normal: 0.2s ease;
+$transition-slow: 0.3s ease;
+
+// Z-index
+$z-index-dropdown: 100;
+$z-index-modal: 1000;
+$z-index-modal-overlay: 999;
+
+// Sizes
+$header-height: 48px;
+$list-width: 272px;
+$card-min-height: 20px;
+
+// Icons
+$icon-size: 24px;

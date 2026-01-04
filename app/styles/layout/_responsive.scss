@@ -1,0 +1,19 @@
+.responsive-hide-mobile {
+   @include mobile {
+      display: none !important;
+   }
+}
+
+.responsive-hide-desktop {
+   @include desktop {
+      display: none !important;
+   }
+}
+
+.responsive-padding {
+   padding: $spacing-lg;
+
+   @include mobile {
+      padding: $spacing-md;
+   }
+}

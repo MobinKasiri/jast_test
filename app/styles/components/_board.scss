@@ -1,0 +1,131 @@
+.board {
+   @include flex-column;
+   height: 100%;
+   min-height: calc(100vh - ($header-height + $spacing-md));
+   overflow-x: auto;
+
+   &__header {
+      @include flex-between;
+      padding: $spacing-md $spacing-lg;
+      background-color: rgba(0, 0, 0, 0.15);
+      min-height: $header-height;
+      gap: $spacing-md;
+      flex-wrap: wrap;
+
+      @include mobile {
+         padding: $spacing-sm $spacing-md;
+      }
+   }
+
+   &__title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-text-light;
+
+      @include mobile {
+         font-size: $font-size-md;
+      }
+   }
+
+   &__title-input {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: $color-text-light;
+      padding: $spacing-xs $spacing-sm;
+      border: 2px solid transparent;
+      border-radius: $border-radius-sm;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      min-width: 200px;
+      max-width: 400px;
+
+      &:focus {
+         background-color: $color-card-bg;
+         color: $color-text-primary;
+         border-color: $color-border-focus;
+      }
+
+      @include mobile {
+         font-size: $font-size-md;
+         min-width: 150px;
+         max-width: 100%;
+      }
+   }
+
+   &__content {
+      width: fit-content;
+      flex: 1;
+      display: flex;
+      padding: $spacing-lg;
+      gap: $spacing-md;
+      // overflow-x: auto;
+      // overflow-y: hidden;
+      align-items: flex-start;
+      @include custom-scrollbar;
+
+      @include mobile {
+         padding: $spacing-md;
+         gap: $spacing-sm;
+      }
+   }
+}
+
+// Board Dropdowns
+.board-dropdown {
+   position: absolute;
+   top: calc($spacing-md + $icon-size);
+   right: $spacing-sm;
+   min-width: 200px;
+   margin-top: $spacing-xs;
+   background-color: $color-card-bg;
+   border-radius: $border-radius-md;
+   box-shadow: 0 8px 16px -4px $color-shadow, 0 0 0 1px $color-shadow-light;
+   overflow: hidden;
+   animation: dropdownFadeIn 0.15s ease-out;
+   z-index: $z-index-dropdown;
+
+   @keyframes dropdownFadeIn {
+      from {
+         opacity: 0;
+         transform: translateY(-8px);
+      }
+      to {
+         opacity: 1;
+         transform: translateY(0);
+      }
+   }
+
+   &__item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      width: 100%;
+      padding: $spacing-sm $spacing-md;
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+      text-align: left;
+      transition: background-color $transition-fast;
+
+      &:hover {
+         background-color: rgba(9, 30, 66, 0.04);
+      }
+
+      &--danger {
+         color: $color-danger;
+
+         &:hover {
+            background-color: rgba($color-danger, 0.08);
+         }
+      }
+   }
+
+   &__icon {
+      font-size: $font-size-md;
+      flex-shrink: 0;
+   }
+
+   &__divider {
+      height: 1px;
+      background-color: $color-border;
+      margin: $spacing-xs 0;
+   }
+}
